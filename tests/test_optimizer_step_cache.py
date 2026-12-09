@@ -49,7 +49,7 @@ sys.modules['src.evaluate'] = types.SimpleNamespace(eval_both_systems=lambda *a,
 sys.modules['src.train'] = types.SimpleNamespace(train_joint_system=fake_train_joint)
 sys.modules['src.metrics'] = types.SimpleNamespace(calibrate_tau=fake_calibrate_tau, calibrate_sdop_threshold=fake_calibrate_sdop)
 
-from phases.phase1_grid import _verify_optimizer_hparams, _verify_one_optimizer_param
+from phases.phase1_grid import _verify_optimizer_hparams
 
 import tempfile
 from pathlib import Path
