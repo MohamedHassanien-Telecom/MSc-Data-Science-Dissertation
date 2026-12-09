@@ -8,7 +8,7 @@ does not invalidate their caches.
 
 Usage:  python3 tests/test_lambda_rec_cache.py
 """
-import sys, os, json, random, types
+import sys, os, random, types
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 _calls = {"train": 0}
