@@ -10,7 +10,6 @@ Usage:  python3 tests/test_num_workers_detection.py
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-import types
 # 1. src.config imports with torch unavailable (any use of torch would fail).
 _fake_torch_before = sys.modules.get('torch')
 sys.modules['torch'] = None
