@@ -114,13 +114,13 @@ print(out)
 
 # 1. Only the sixth seed is trained.
 assert _calls["train"] == 4, f"Expected exactly 4 new training calls, got {_calls['train']}"
-print(f"PASS: exactly 4 new training calls made -- the 6th seed, for both candidates and both "
-      f"detectors, nothing else retrained")
+print("PASS: exactly 4 new training calls made -- the 6th seed, for both candidates and both "
+      "detectors, nothing else retrained")
 
 # 2. The stored pairs are skipped.
 skip_count = out.count("SKIP, already done (resumed)")
 assert skip_count == 10, f"Expected 10 skipped (candidate,seed) pairs (5 seeds x 2 candidates), got {skip_count}"
-print(f"PASS: all 10 already-complete (candidate, seed) pairs correctly skipped")
+print("PASS: all 10 already-complete (candidate, seed) pairs correctly skipped")
 
 # 3. The trained seed is 6006.
 assert "seed=6006: training both systems" in out
