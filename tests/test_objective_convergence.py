@@ -44,7 +44,7 @@ sys.modules['phases.phase1_train'] = types.SimpleNamespace(
     phase1=lambda *a, **kw: None, load_phase1=lambda *a, **kw: None)
 
 import phases.phase1_grid as pg
-import tempfile, json
+import tempfile
 from pathlib import Path
 
 SEEDS = [1001, 2002, 3003, 4004, 5005, 6006, 7007, 8008, 9009, 10010]
