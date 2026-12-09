@@ -302,7 +302,7 @@ def _report(an, regime_name="trained over SNRs"):
         ab = comp["absolute_auroc"]
         snr = ab["multi"]["max_logit"]["snr_db"]
         pick = [s for s in (-20.0, -10.0, 0.0, 10.0, 20.0, 40.0) if s in snr]
-        lines.append(f"    Absolute AUROC (mean)  SNR: " + "  ".join(f"{int(s):+d}" for s in pick))
+        lines.append("    Absolute AUROC (mean)  SNR: " + "  ".join(f"{int(s):+d}" for s in pick))
         for regime, rname in (("fixed", "40 dB"), ("multi", "multi")):
             for det, name in (("max_logit", "Max Logit"), ("prototype", "Prototype")):
                 m = ab[regime][det]["mean_auc"]
@@ -507,7 +507,7 @@ def run_multisnr_check(p1_grid, cfg, device, warm_start=None):
             rep += (f"\n\n  SAME COMPARISON WITHOUT THE FLAGGED SEEDS {flagged} "
                     f"(n = {len(keep)}; read with caution):" + _report(an_ok, regime_name))
         else:
-            rep += f"\n\n  Fewer than 2 unflagged seeds -- no comparison without the flagged seeds."
+            rep += rep += "\n\n  Fewer than 2 unflagged seeds -- no comparison without the flagged seeds."
     with open(res_dir / f"{tag}_summary.json", "w") as f:
         json.dump(an, f, indent=2)
     tdir = out_root / "tables"; tdir.mkdir(parents=True, exist_ok=True)
