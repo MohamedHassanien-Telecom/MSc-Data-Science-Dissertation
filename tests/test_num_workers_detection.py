@@ -19,7 +19,7 @@ try:
         del sys.modules['src.config']
     if 'src' in sys.modules:
         del sys.modules['src']
-    from src.config import CONFIG, _detect_num_workers
+    from src.config import _detect_num_workers
     print("[1] PASS: src.config imports with torch unavailable")
 finally:
     if _fake_torch_before is not None:
