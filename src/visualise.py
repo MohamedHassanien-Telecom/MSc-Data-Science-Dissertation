@@ -330,7 +330,7 @@ def _decision_retention_section(out_root, snrs, p3, cfg, save):
                 transform=ax.transAxes, fontsize=7)
     axes[0].legend(fontsize=7, loc="upper right")
     save(fig, "10c_dr_snr50_snr90_paired",
-         title=f"Per-seed SNR at 50% and 90% Decision Retention (AUROC, AWGN, black = mean +/- 95% CI)")
+         title="Per-seed SNR at 50% and 90% Decision Retention (AUROC, AWGN, black = mean +/- 95% CI)")
 
     # Plot 10d: DR_AUC per compression ratio (needs the Phase III per-seed state).
     dr_cr = None
@@ -432,7 +432,6 @@ def phase4(p2, p3, out_root, cfg):
     def _sel(v): return [v[i] for i in coll_idx]
     collapse_ml = detect_collapse(c_snrs, _sel(ml_auc), _sel(ml_dsem), cfg)
     collapse_pr = detect_collapse(c_snrs, _sel(pr_auc), _sel(pr_dsem), cfg)
-    elbow_ml, elbow_pr = collapse_ml["elbow_snr"], collapse_pr["elbow_snr"]
     for _c in (collapse_ml, collapse_pr):
         _c["excluded_snr_db"] = [float(s) for s in snrs if float(s) == float(cfg["CLS_FIT_SNR"])]
 
